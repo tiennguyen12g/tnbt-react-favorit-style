@@ -1,15 +1,16 @@
 import React, { useState } from "react";
-import ButtonBlurExample from "./examples/ButtonBlurExample";
-import TestSeriUi from "./components/ui/Test";
+import ButtonBlurExample from "./style_components/examples/ButtonBlurExample";
+import TestSeriUi from "./style_components/examples/Test";
 import { DeleteIcon, EditIcon, CloseIcon } from "./style_components/CommonIcons";
-import TableExample from "./style_components/tables/TableExample";
-import InputExample from "./style_components/inputs/InputExample";
-import SearchExample from "./style_components/searchs/SearchExample";
-import SelectExample from "./style_components/selects/SelectExample";
-import ButtonExample from "./style_components/buttons/ButtonExample";
+import TableExample from "./style_components/examples/TableExample";
+import InputExample from "./style_components/examples/InputExample";
+import SearchExample from "./style_components/examples/SearchExample";
+import SelectExample from "./style_components/examples/SelectExample";
+import ButtonExample from "./style_components/examples/ButtonExample";
 import CommerceButton from "./components/ui/commerce";
 import SuccessModalView from "./components/ui/success-modal";
 import CustomModalExample from "./components/ui/custom_modals/CustomModalExample";
+
 export default function Test() {
   return (
     <div>

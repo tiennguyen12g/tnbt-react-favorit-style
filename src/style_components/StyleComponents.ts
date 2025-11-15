@@ -32,6 +32,10 @@ import type { TableHeader, TableData, TableRow } from "./tables/TableWithDragCol
 // Library
 import Notification from "@/components/ui/toast";
 import Modal from "@/components/ui/modal";
+
+// Translation keys
+export { UI_KEYS } from "@/lib/ui-keys";
+
 export {
 
   // -- Buttons

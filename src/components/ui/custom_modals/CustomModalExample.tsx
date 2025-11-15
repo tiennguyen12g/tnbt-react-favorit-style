@@ -1,4 +1,4 @@
-import { ButtonCommon, StatusModal, ConfirmLogout, ConfirmResetSettings, ConfirmDelete, CommonModal } from "@tnbt-style-custom";
+import { ButtonCommon, StatusModal, ConfirmLogout, ConfirmResetSettings, ConfirmDelete, CommonModal } from "../../../style_components/StyleComponents"
 
 import React, { useState } from "react";
 

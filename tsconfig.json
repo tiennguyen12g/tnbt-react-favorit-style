@@ -5,6 +5,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@tnbt-style-custom": ["./src/style_components/StyleComponents"]
-    }
+    },
+    "types": ["vite/client"]
   }
 }

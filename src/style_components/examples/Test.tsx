@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import Button from "./button";
-import { ConfirmDelete, ConfirmLogout, AnimatedInfoModal } from "@tnbt-style-custom";
-import Notification from "./toast";
-import Modal from "./modal";
+import Button from "../../components/ui/button";
+import { AnimatedInfoModal } from "../../../dist";
+import Notification from "../../components/ui/toast";
 import TestToast from "./TestToast";
 type AnimationType = "scale" | "slide" | "fade" | "bounce";
 
@@ -43,31 +42,7 @@ const animationConfigs: Record<
 };
 
 export default function TestSeriUi() {
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
-  const [isResetOpen, setIsResetOpen] = useState(false);
-  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [activeAnimation, setActiveAnimation] = useState<AnimationType | null>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const handleDelete = () => {
-    alert("Item deleted successfully!");
-  };
-
-  const handleLogout = () => {
-    alert("Logged out successfully!");
-  };
-
-  const handleReset = () => {
-    alert("Settings reset to default!");
-  };
-
-  const [msg, setMsg] = useState<string | null>(null);
-  const handleNodify = () => {
-    console.log("1");
-    setIsNotificationOpen(true);
-    setMsg("Ban da thanh cong");
-  };
-
   return (
     <div className="space-y-6">
       <h3 className="text-[26px] font-[700]">2. Toast SeraUi</h3>

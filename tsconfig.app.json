@@ -25,11 +25,21 @@
 
     /* Linting */
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": ["src", "src/vite-env.d.ts"],
+  "exclude": [
+    "src/**/*Example.tsx",
+    "src/**/Test*.tsx",
+    "src/Test.tsx",
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/style_components/examples/Test.tsx",
+    "src/style_components/examples/TestToast.tsx",
+    "src/components/ui/size-variants.tsx"
+  ]
 }

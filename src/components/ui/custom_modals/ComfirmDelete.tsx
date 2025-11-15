@@ -1,14 +1,32 @@
 import React, { type Dispatch, type SetStateAction } from "react";
+import { useTranslation } from "react-i18next"
 import Modal from "../modal";
 import Button from "../button";
+import { UI_KEYS } from "@/lib/ui-keys";
 
 interface Props {
   onExcute?: () => void;
   isModalOpen: boolean;
   setIsModalOpen: Dispatch<SetStateAction<boolean>>;
-  content: string;
+  content?: string;
+  contentKey?: string; // Translation key for content (takes precedence over content)
+  contentParams?: Record<string, string | number>; // Parameters for content interpolation
 }
-export default function ConfirmDelete({ onExcute = () => {}, isModalOpen, setIsModalOpen, content }: Props) {
+export default function ConfirmDelete({ 
+  onExcute = () => {}, 
+  isModalOpen, 
+  setIsModalOpen, 
+  content,
+  contentKey,
+  contentParams,
+}: Props) {
+  const { t } = useTranslation();
+  
+  // Use contentKey with params if provided, otherwise use content as-is
+  const displayContent = contentKey 
+    ? t(contentKey, { defaultValue: content || "", ...contentParams }) 
+    : content || "";
+  
   const handleConfirm = () => {
     onExcute();
     setIsModalOpen(false);
@@ -17,7 +35,12 @@ export default function ConfirmDelete({ onExcute = () => {}, isModalOpen, setIsM
   return (
     <>
       {/* Delete Confirmation Modal */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Delete" size="sm">
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        title={t(UI_KEYS.confirmDelete.title, "Delete")} 
+        size="sm"
+      >
         <div className="space-y-4">
           <div className="flex items-center space-x-3">
             <div className="flex-shrink-0">
@@ -30,8 +53,10 @@ export default function ConfirmDelete({ onExcute = () => {}, isModalOpen, setIsM
               </svg>
             </div>
             <div>
-              <h3 className="text-md font-sm text-gray-700 dark:text-gray-100">Are you sure?</h3>
-              <p className="text-md font-medium text-gray-900 dark:text-gray-400">{content}</p>
+              <h3 className="text-md font-sm text-gray-700 dark:text-gray-100">
+                {t(UI_KEYS.confirmDelete.areYouSure, "Are you sure?")}
+              </h3>
+              <p className="text-md font-medium text-gray-900 dark:text-gray-400">{displayContent}</p>
             </div>
           </div>
 
@@ -48,7 +73,8 @@ export default function ConfirmDelete({ onExcute = () => {}, isModalOpen, setIsM
               </div>
               <div className="ml-3">
                 <p className="text-sm text-red-700 dark:text-red-300">
-                  <strong>Warning:</strong> This action cannot be undone. This will permanently delete.
+                  <strong>{t(UI_KEYS.confirmDelete.warning, "Warning:")}</strong>{" "}
+                  {t(UI_KEYS.confirmDelete.warningMessage, "This action cannot be undone. This will permanently delete.")}
                 </p>
               </div>
             </div>
@@ -56,10 +82,10 @@ export default function ConfirmDelete({ onExcute = () => {}, isModalOpen, setIsM
 
           <div className="flex justify-end space-x-3">
             <Button onClick={() => setIsModalOpen(false)} variant="secondary">
-              Cancel
+              {t(UI_KEYS.confirmDelete.action.cancel, "Cancel")}
             </Button>
             <Button onClick={handleConfirm} variant="destructive">
-              Delete
+              {t(UI_KEYS.confirmDelete.action.delete, "Delete")}
             </Button>
           </div>
         </div>

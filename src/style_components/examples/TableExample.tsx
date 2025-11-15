@@ -1,4 +1,4 @@
-import { TableWithDragColumn, TableWithResizeColumn, TableCommon, type TableHeader } from "@tnbt-style-custom";
+import { TableWithDragColumn, TableWithResizeColumn, TableCommon, type TableHeader } from "../StyleComponents";
 import React, { useState } from "react";
 
 export default function TableExample() {

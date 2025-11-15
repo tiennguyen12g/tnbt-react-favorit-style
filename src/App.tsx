@@ -1,35 +1,46 @@
 import "./App.css";
-import { I18nProvider } from "./i18n";
-import { QueryProvider } from "./tanstack_query/QueryProvider";
-
+import "./vite-env.d.ts";
 import Test from "./Test";
-import TestSeriUi from "./components/ui/Test";
-import CryptoMain from "./components/CryptoMain";
 import { Route, Routes } from "react-router-dom";
-const AppContent = () => {
+import { ConfirmDelete, GradientButton, ButtonCommon } from "./style_components/StyleComponents.ts";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+function App() {
 
-
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const { t } = useTranslation();
+  const handleDelete = () => {
+    console.log("Item deleted successfully!");
+  };
   return (
     <div>
-      <div className="container mx-auto px-4 py-8">
+      <div>
+        {/* Use t() function to translate button text */}
+        <GradientButton>{t("button.hello")}</GradientButton>
+        <ButtonCommon onClick={() => setIsDeleteOpen(true)} variant="delete">
+          {t("button.delete")}
+        </ButtonCommon>
+        {/* Example 1: Using contentKey with params for dynamic translation */}
+        <ConfirmDelete
+          onExcute={handleDelete}
+          setIsModalOpen={setIsDeleteOpen}
+          isModalOpen={isDeleteOpen}
+          contentKey="content.deleteOrders"
+          contentParams={{ count: 5 }}
+        />
 
+        {/* Example 2: Using plain content (won't translate) */}
+        {/* <ConfirmDelete onExcute={handleDelete} setIsModalOpen={setIsDeleteOpen} isModalOpen={isDeleteOpen} content="Delete 5 orders" /> */}
+      </div>
+
+      <div className="container mx-auto px-4 py-8">
         <Routes>
-          <Route path="/" element={<CryptoMain />} />
           <Route path="/test" element={<Test />} />
         </Routes>
       </div>
     </div>
   );
-};
-
-function App() {
-  return (
-    <QueryProvider>
-      <I18nProvider>
-        <AppContent />
-      </I18nProvider>
-    </QueryProvider>
-  );
 }
+
 
 export default App;

@@ -1,0 +1,44 @@
+# Source files (only dist should be published)
+src/
+*.ts
+*.tsx
+!dist/**/*.d.ts
+
+# Development files
+*.config.*
+tsconfig*.json
+eslint.config.js
+components.json
+seraui.config.json
+
+# Example and test files
+**/*Example*.tsx
+**/*Test*.tsx
+**/Test.tsx
+**/examples/
+**/App.tsx
+**/App.css
+**/main.tsx
+index.html
+
+# Development dependencies
+node_modules/
+.vite/
+dist/
+
+# Git and IDE files
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log
+.DS_Store
+
+# Documentation (keep main README.md)
+src/**/README.md
+src/**/Readme.md
+
+# Assets (not needed in package)
+public/
+src/assets/
+

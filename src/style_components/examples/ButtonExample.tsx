@@ -1,5 +1,5 @@
 import React from "react";
-import { GradientButton, ButtonBorderGradient, ButtonCommon, icons, GroupButton } from "@tnbt-style-custom";
+import { GradientButton, ButtonBorderGradient, ButtonCommon, icons, GroupButton } from "../StyleComponents";
 import { FaCheck } from "react-icons/fa6";
 import { RiEditFill } from "react-icons/ri";
 export default function ButtonExample() {

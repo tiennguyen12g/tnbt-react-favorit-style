@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Search } from "@tnbt-style-custom";
+import { Search } from "../StyleComponents";
 export default function SearchExample() {
   const [searchTerm, setSearchTerm] = useState();
   const handleSearch = (value: any) => {

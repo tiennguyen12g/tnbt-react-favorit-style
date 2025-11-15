@@ -1,5 +1,5 @@
 import React from "react";
-import { ButtonBlur, icons } from "@tnbt-style-custom";
+import { ButtonBlur, icons } from "../StyleComponents"
 // import { icons } from "../style_components/icons/Icons";
 
 /**

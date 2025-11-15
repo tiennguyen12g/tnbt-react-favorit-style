@@ -1,12 +1,16 @@
 import React, { type Dispatch, type SetStateAction } from "react";
+import { useTranslation } from "react-i18next";
 import { ButtonCommon } from "@tnbt-style-custom";
 import Modal from "../modal";
 import { BsInfoCircleFill } from "react-icons/bs";
+import { UI_KEYS } from "@/lib/ui-keys";
 
 interface Props {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   isOpen: boolean;
-  content: string;
+  content?: string;
+  contentKey?: string; // Translation key for content
+  contentParams?: Record<string, string | number>; // Parameters for content interpolation
   modalType: "success" | "warning" | "info"
 }
 
@@ -34,7 +38,21 @@ const iconsDesign = {
     </div>
   ,
 };
-export default function StatusModal({ setIsOpen, isOpen, content, modalType }: Props) {
+export default function StatusModal({ 
+  setIsOpen, 
+  isOpen, 
+  content,
+  contentKey,
+  contentParams,
+  modalType 
+}: Props) {
+  const { t } = useTranslation();
+  
+  // Use contentKey with params if provided, otherwise use content as-is
+  const displayContent = contentKey 
+    ? t(contentKey, { defaultValue: content || "", ...contentParams }) 
+    : content || "";
+  
   return (
     <>
       {/*  Message Modal (No Title) */}
@@ -44,12 +62,12 @@ export default function StatusModal({ setIsOpen, isOpen, content, modalType }: P
 
           <div>
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{modalType.toUpperCase()}!</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{content}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{displayContent}</p>
           </div>
 
           <div className="flex justify-center items-center pt-2 w-full">
             <ButtonCommon onClick={() => setIsOpen(false)} variant="default" className="">
-              Close
+              {t(UI_KEYS.statusModal.close, "Close")}
             </ButtonCommon>
           </div>
         </div>

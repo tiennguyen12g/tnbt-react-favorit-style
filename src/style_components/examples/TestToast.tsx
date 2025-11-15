@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import Notification, { type NotificationType, type NotificationPosition } from "./toast";
+import Notification, { type NotificationType, type NotificationPosition } from "../../components/ui/toast";
 import { useToastSeri } from "../../hooks/useToastSeri";
 
 // Helper function to get position classes
@@ -69,18 +69,15 @@ export default function TestToast() {
   };
 
   const handleFormSubmit = async () => {
-  try {
-    loadingToast('Submitting...', 'Please wait');
-    setTimeout(() => {
-          successToast('Success!', 'Form submitted successfully');
-    },3000)
-
-  } catch (error: any) {
-    errorToast('Error!', error.message);
-  }
-};
-
-
+    try {
+      loadingToast("Submitting...", "Please wait");
+      setTimeout(() => {
+        successToast("Success!", "Form submitted successfully");
+      }, 3000);
+    } catch (error: any) {
+      errorToast("Error!", error.message);
+    }
+  };
 
   return (
     <div className="p-8 space-y-4">
@@ -97,7 +94,7 @@ export default function TestToast() {
         <button onClick={handleTestPositions} className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
           Test All Positions
         </button>
-                <button onClick={handleFormSubmit} className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
+        <button onClick={handleFormSubmit} className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
           Test form submit
         </button>
         <button

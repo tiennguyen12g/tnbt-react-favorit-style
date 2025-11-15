@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Select, SelectGray, Dropdown } from "@tnbt-style-custom";
+import { Select, SelectGray, Dropdown } from "../StyleComponents";
 export default function SelectExample() {
   const [country, setCountry] = useState<string>("");
   return (

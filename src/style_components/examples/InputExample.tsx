@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Input, icons } from "@tnbt-style-custom";
+import { Input, icons } from "../StyleComponents";
 import { RiEditFill } from "react-icons/ri";
 export default function InputExample() {
   const performSearch = (value: any) => {
