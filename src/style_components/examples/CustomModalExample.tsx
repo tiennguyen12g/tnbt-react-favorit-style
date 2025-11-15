@@ -1,4 +1,4 @@
-import { ButtonCommon, StatusModal, ConfirmLogout, ConfirmResetSettings, ConfirmDelete, CommonModal } from "../../../style_components/StyleComponents"
+import { ButtonCommon, StatusModal, ConfirmLogout, ConfirmResetSettings, ConfirmDelete, CommonModal } from "../StyleComponents"
 
 import React, { useState } from "react";
 
@@ -24,7 +24,7 @@ export default function CustomModalExample() {
   };
   return (
     <div>
-      <div className="my-2.5 font-[500] text-[18px]">Modal box display data as info/status</div>
+     <div className="my-2.5 font-[500] text-[18px] text-left">Modal box display data as info/status</div>
       <div className="flex gap-3 my-2.5">
         <ButtonCommon className="bg-green-500 hover:bg-green-600 text-white" onClick={() => setSuccessOpen(true)}>
           Success
@@ -41,7 +41,7 @@ export default function CustomModalExample() {
         </ButtonCommon>
         <StatusModal modalType="info" isOpen={infoOpen} setIsOpen={setInfoOpen} content="Done! The task is completed." />
       </div>
-      <div className="my-2.5 font-[500] text-[18px]">Modal box for comfirm and continue action</div>
+       <div className="my-2.5 font-[500] text-[18px] text-left"> Modal box for comfirm and continue action</div>
       <div className="flex gap-3 my-2.5">
         <ButtonCommon onClick={() => setIsDeleteOpen(true)} variant="delete">
           Delete

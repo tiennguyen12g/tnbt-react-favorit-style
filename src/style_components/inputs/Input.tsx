@@ -159,7 +159,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
 
-        <div className="relative">
+        <div className="relative input-class-wrap">
           {/* Left Icon */}
           {hasLeftIcon && <div className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none text-gray-400">{renderIcon(leftIcon, iconClassName)}</div>}
 

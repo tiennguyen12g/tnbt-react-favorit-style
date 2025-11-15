@@ -77,7 +77,7 @@ export default function Search({
 
   return (
     <div className={`relative ${fullWidth ? "w-full" : ""} ${className || ""}`}>
-      <div className="relative">
+      <div className="relative input-class-wrap">
         {/* Search Icon */}
         <div className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
           <FaSearch className="h-4 w-4 text-gray-400" />

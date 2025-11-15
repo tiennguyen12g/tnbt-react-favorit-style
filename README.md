@@ -2,7 +2,9 @@
 ```bash
 npm install @tnbt/react-favorit-style
 ```
-
+## Demo
+Clone and run "npm run dev"
+Access localhost:5173/test to view style.
 ## Usage
 
 ### 1. Import the CSS (Required)
@@ -101,214 +103,175 @@ declare module "*.css" {
 
 ## Internationalization (i18n)
 
-Components support multiple languages. The i18n system is **completely optional** and **won't conflict** with other i18n libraries (like react-i18next, i18next, etc.) in your project.
+This package uses **react-i18next** for internationalization. Components require your project to provide `react-i18next` and `i18next` as peer dependencies.
 
-**Key Features:**
-- ✅ Works without `I18nProvider` (uses English by default)
-- ✅ Won't conflict with your existing i18n setup (react-i18next, i18next, etc.)
-- ✅ Uses isolated React Context (scoped namespace)
-- ✅ Optional - only use if you want to customize component translations
+### Prerequisites
 
-**Important:** If you don't use `I18nProvider`, component text will be in English and **cannot be changed** by your project's i18n system. To translate components, you must use the package's `I18nProvider` with your translations.
+**Install react-i18next in your project:**
 
-### Basic Setup (Optional)
-
-**Components work without I18nProvider** - they'll use English by default:
-
-```tsx
-import { ConfirmDelete } from "@tnbt/react-favorit-style";
-
-function App() {
-  // Works without I18nProvider - uses English
-  return <ConfirmDelete isModalOpen={true} setIsModalOpen={() => {}} content="Delete?" />;
-}
+```bash
+npm install react-i18next i18next
 ```
 
-**To customize translations, wrap with I18nProvider:**
+### Setup react-i18next
+
+**1. Initialize react-i18next in your project:**
 
 ```tsx
-import { I18nProvider, ConfirmDelete } from "@tnbt/react-favorit-style";
+// src/i18n/i18next.ts
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import enTranslations from './locales/en.json';
+import viTranslations from './locales/vi.json';
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources: {
+      en: { translation: enTranslations },
+      vi: { translation: viTranslations },
+    },
+    lng: 'en',
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n;
+```
+
+**2. Import i18next initialization in your main file:**
+
+```tsx
+// main.tsx or App.tsx
+import './i18n/i18next'; // Initialize react-i18next
+import { I18nextProvider } from 'react-i18next';
+import i18n from './i18n/i18next';
 
 function App() {
   return (
-    <I18nProvider defaultLocale="en">
+    <I18nextProvider i18n={i18n}>
       <YourApp />
-    </I18nProvider>
+    </I18nextProvider>
   );
 }
 ```
 
-**Note:** This won't conflict with your existing i18n setup (react-i18next, etc.) - it uses an isolated context.
+### Add Package Translations
 
-### Translating Button Text and Custom Content
+**Add translation keys to your translation files:**
 
-**To translate button text or any custom content in your app**, use the `useI18n()` hook and `t()` function:
+```json
+// src/i18n/locales/en.json
+{
+  "confirmDelete": {
+    "title": "Delete",
+    "areYouSure": "Are you sure?",
+    "warning": "Warning:",
+    "warningMessage": "This action cannot be undone. This will permanently delete.",
+    "action": {
+      "cancel": "Cancel",
+      "delete": "Delete"
+    }
+  },
+  "button": {
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save"
+  }
+}
+```
+
+**Use `UI_KEYS` constants from the package:**
 
 ```tsx
-import { I18nProvider, useI18n, GradientButton, ButtonCommon } from "@tnbt/react-favorit-style";
+import { UI_KEYS, ConfirmDelete } from "@tnbt/react-favorit-style";
+import { useTranslation } from "react-i18next";
 
 function MyComponent() {
-  const { t } = useI18n(); // Get translation function
+  const { t } = useTranslation();
   
   return (
     <>
-      {/* Translate button text */}
-      <GradientButton>{t("button.hello")}</GradientButton>
-      <ButtonCommon>{t("button.delete")}</ButtonCommon>
+      {/* Use UI_KEYS for type-safe translation keys */}
+      <ConfirmDelete 
+        isModalOpen={true}
+        setIsModalOpen={() => {}}
+        contentKey={UI_KEYS.confirmDelete.title}
+      />
       
-      {/* Or use your own translation keys */}
-      <ButtonCommon>{t("myCustomKey")}</ButtonCommon>
+      {/* Button with translation */}
+      <ButtonCommon>
+        {t(UI_KEYS.button.delete, "Delete")}
+      </ButtonCommon>
     </>
   );
 }
-
-function App() {
-  return (
-    <I18nProvider defaultLocale="en">
-      <MyComponent />
-    </I18nProvider>
-  );
-}
 ```
 
-**Available common button translation keys:**
-- `button.delete` - "Delete" / "Xóa"
-- `button.cancel` - "Cancel" / "Hủy"
-- `button.save` - "Save" / "Lưu"
-- `button.submit` - "Submit" / "Gửi"
-- `button.edit` - "Edit" / "Chỉnh sửa"
-- `button.close` - "Close" / "Đóng"
-- `button.confirm` - "Confirm" / "Xác nhận"
-- `button.back` - "Back" / "Quay lại"
-- `button.next` - "Next" / "Tiếp theo"
-- `button.hello` - "Hello World" / "Xin chào"
+### Available Translation Keys
 
-### Translating Dynamic Content (with Parameters)
-
-**For dynamic content like "Delete 5 orders"**, use `contentKey` and `contentParams` props:
+**Import `UI_KEYS` to see all available translation keys:**
 
 ```tsx
-import { ConfirmDelete, I18nProvider } from "@tnbt/react-favorit-style";
+import { UI_KEYS } from "@tnbt/react-favorit-style";
 
-function App() {
-  return (
-    <I18nProvider defaultLocale="en">
-      {/* ✅ CORRECT - Uses translation with dynamic count */}
-      <ConfirmDelete 
-        isModalOpen={true}
-        setIsModalOpen={() => {}}
-        contentKey="content.deleteOrders"
-        contentParams={{ count: 5 }}
-      />
-      {/* Result: "Delete 5 orders" (EN) or "Xóa 5 đơn hàng" (VI) */}
-      
-      {/* ❌ WRONG - Hardcoded, won't translate */}
-      <ConfirmDelete 
-        isModalOpen={true}
-        setIsModalOpen={() => {}}
-        content="Delete 5 orders"
-      />
-    </I18nProvider>
-  );
-}
+// Available keys:
+// - UI_KEYS.confirmDelete.*
+// - UI_KEYS.confirmLogout.*
+// - UI_KEYS.confirmResetSettings.*
+// - UI_KEYS.statusModal.*
+// - UI_KEYS.commonModal.*
+// - UI_KEYS.animatedInfoModal.*
+// - UI_KEYS.button.*
 ```
 
-**How it works:**
-1. Add translation with `{{paramName}}` placeholder:
-   ```tsx
-   // In your translations
-   "content.deleteOrders": "Delete {{count}} orders"
-   "content.deleteOrders": "Xóa {{count}} đơn hàng" // Vietnamese
-   ```
+### Translating Dynamic Content
 
-2. Use `contentKey` prop with `contentParams`:
-   ```tsx
-   <ConfirmDelete 
-     contentKey="content.deleteOrders"
-     contentParams={{ count: 5 }}
-   />
-   ```
-
-**All modal components support this pattern:**
-- `ConfirmDelete`: `contentKey`, `contentParams`
-- `ConfirmLogout`: `descriptionKey`, `remindContentKey`
-- `ConfirmResetSettings`: `titleKey`, `affectedItemsKeys` (array)
-- `StatusModal`: `contentKey`, `contentParams`
-- `CommonModal`: `contentKey`, `contentParams`, `titleKey`
-- `AnimatedInfoModal`: `titleKey`, `descriptionKey`, `bulletPointsKeys` (array)
-
-### Using Custom Translations
+**For dynamic content with parameters:**
 
 ```tsx
-import { I18nProvider, ConfirmDelete } from "@tnbt/react-favorit-style";
-import type { Translations } from "@tnbt/react-favorit-style";
-
-// Define your translations
-const vietnameseTranslations: Translations = {
-  "confirmDelete.title": "Xóa",
-  "confirmDelete.areYouSure": "Bạn có chắc chắn?",
-  "confirmDelete.warning": "Cảnh báo:",
-  "confirmDelete.warningMessage": "Hành động này không thể hoàn tác. Điều này sẽ xóa vĩnh viễn.",
-  "confirmDelete.cancel": "Hủy",
-  "confirmDelete.delete": "Xóa",
-};
+import { ConfirmDelete, UI_KEYS } from "@tnbt/react-favorit-style";
+import { useTranslation } from "react-i18next";
 
 function App() {
-  return (
-    <I18nProvider 
-      defaultLocale="vi" 
-      translations={{ vi: vietnameseTranslations }}
-    >
-      <YourApp />
-    </I18nProvider>
-  );
-}
-```
-
-### Switching Languages Dynamically
-
-```tsx
-import { I18nProvider, useI18n, ConfirmDelete } from "@tnbt/react-favorit-style";
-
-function LanguageSwitcher() {
-  const { locale, setLocale } = useI18n();
+  const { t } = useTranslation();
   
   return (
-    <select value={locale} onChange={(e) => setLocale(e.target.value)}>
-      <option value="en">English</option>
-      <option value="vi">Tiếng Việt</option>
-    </select>
-  );
-}
-
-function App() {
-  return (
-    <I18nProvider defaultLocale="en">
-      <LanguageSwitcher />
-      <YourComponents />
-    </I18nProvider>
+    <ConfirmDelete 
+      isModalOpen={true}
+      setIsModalOpen={() => {}}
+      contentKey="content.deleteOrders"
+      contentParams={{ count: 5 }}
+    />
   );
 }
 ```
 
-### Adding Translations at Runtime
+**Add to your translations:**
+
+```json
+{
+  "content": {
+    "deleteOrders": "Delete {{count}} orders"
+  }
+}
+```
+
+### Fallback Values
+
+**All components have English fallback values**, so they work even without translations:
 
 ```tsx
-import { useI18n } from "@tnbt/react-favorit-style";
-import type { Translations } from "@tnbt/react-favorit-style";
+// Works without translations - uses fallback "Delete"
+<ConfirmDelete 
+  isModalOpen={true}
+  setIsModalOpen={() => {}}
+  contentKey={UI_KEYS.confirmDelete.title}
+/>
 
-function MyComponent() {
-  const { addTranslations } = useI18n();
-  
-  useEffect(() => {
-    // Load translations from API or file
-    const customTranslations: Translations = {
-      "confirmDelete.title": "Custom Delete",
-      // ... more translations
-    };
-    addTranslations("en", customTranslations);
-  }, []);
-  
-  return <div>...</div>;
-}
+// Or with custom fallback
+const { t } = useTranslation();
+t(UI_KEYS.button.delete, "Delete") // Uses "Delete" if translation missing
 ```

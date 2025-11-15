@@ -131,14 +131,3 @@ export default function GradientButton({
     </button>
   );
 }
-
-// ex:
-// <GradientButton size="sm">Small</GradientButton>
-//       <GradientButton size="md">Medium</GradientButton>
-//       <GradientButton size="lg">Large</GradientButton>
-//       <GradientButton padding="px-10 py-2">Big Padding</GradientButton>
-//       <GradientButton margin="mt-40 ml-20">With Margin</GradientButton>
-//       <GradientButton border="border border-yellow-400">Border</GradientButton>
-//       <GradientButton rounded="rounded-full">Full Round</GradientButton>
-//       <GradientButton fullWidth>Create Account</GradientButton>
-//       <GradientButton disabled>Loading...</GradientButton>

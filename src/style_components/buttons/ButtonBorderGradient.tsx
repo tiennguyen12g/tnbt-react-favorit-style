@@ -60,21 +60,3 @@ export default function ButtonBorderGradient({
     </button>
   );
 }
-
-// Ex:
-
-// <ButtonBorderGradient variant="purpleBlue">
-//   Purple to Blue
-// </ButtonBorderGradient>
-
-// <ButtonBorderGradient variant="cyanBlue">
-//   Cyan to Blue
-// </ButtonBorderGradient>
-
-// <ButtonBorderGradient variant="purplePink">
-//   Purple to Pink
-// </ButtonBorderGradient>
-
-// <ButtonBorderGradient variant="pinkOrange">
-//   Pink to Orange
-// </ButtonBorderGradient>

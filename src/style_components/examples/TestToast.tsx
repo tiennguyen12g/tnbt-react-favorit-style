@@ -80,8 +80,8 @@ export default function TestToast() {
   };
 
   return (
-    <div className="p-8 space-y-4">
-      <h2 className="text-2xl font-bold mb-4">Toast Notification Examples</h2>
+    <div className="">
+      <div className="my-2.5 font-[500] text-[18px] text-left">Toast Notification Examples</div>
 
       {/* Test Buttons */}
       <div className="space-x-2">

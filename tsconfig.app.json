@@ -35,7 +35,7 @@
   "exclude": [
     "src/**/*Example.tsx",
     "src/**/Test*.tsx",
-    "src/Test.tsx",
+    "src/DemoAndDocs.tsx",
     "src/App.tsx",
     "src/main.tsx",
     "src/style_components/examples/Test.tsx",

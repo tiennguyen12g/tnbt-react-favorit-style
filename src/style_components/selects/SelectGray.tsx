@@ -18,6 +18,7 @@ interface SelectProps {
   placeHolder?: string;
   isUsePlaceHolder?: boolean;
   size?: "sm" | "md" | "lg";
+  isShowIcon?: boolean;
 }
 const sizeClasses = {
   sm: "px-2.5 py-1.25 text-sm",
@@ -35,6 +36,8 @@ export default function SelectGray({
   disabled,
   placeHolder = "Select an option",
   size = "sm",
+  isShowIcon,
+  isUsePlaceHolder,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<"top" | "bottom">("bottom");
@@ -43,9 +46,10 @@ export default function SelectGray({
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Find selected option label
+  // const selectedOption = options[0]
+  // const displayLabel = !isUsePlaceHolder ? selectedOption.label : placeHolder;
   const selectedOption = options.find((opt) => opt.key === value);
   const displayLabel = selectedOption?.label ? selectedOption.label : placeHolder;
-
   // Close dropdown when clicking outside
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -102,7 +106,7 @@ export default function SelectGray({
           sizeClasses[size]
         )}
       >
-        <FcFilledFilter size={20} />
+              {isShowIcon && <FcFilledFilter size={20}/>}
         <span className="truncate">{displayLabel}</span>
         <FaChevronDown className={`ml-2 h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
@@ -118,7 +122,7 @@ export default function SelectGray({
           `}
         >
           <div className="max-h-60 overflow-auto">
-            <div
+            {isUsePlaceHolder && (<div
               onClick={() => handleSelect("")}
               className={`
                     px-2.5 py-1.5 text-gray-900 cursor-pointer transition-colors duration-150
@@ -129,7 +133,7 @@ export default function SelectGray({
             >
               <FaCheck color="transparent" />
               <span className="flex justify-center items-center flex-1">{placeHolder}</span>
-            </div>
+            </div>)}
             {options.map((option) => {
               const isSelected = option.key === value;
               return (

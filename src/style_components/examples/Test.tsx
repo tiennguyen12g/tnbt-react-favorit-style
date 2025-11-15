@@ -45,7 +45,6 @@ export default function TestSeriUi() {
   const [activeAnimation, setActiveAnimation] = useState<AnimationType | null>(null);
   return (
     <div className="space-y-6">
-      <h3 className="text-[26px] font-[700]">2. Toast SeraUi</h3>
       <TestToast />
       <div className="flex justify-between ">
         <Notification

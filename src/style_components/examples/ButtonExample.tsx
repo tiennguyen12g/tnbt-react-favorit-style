@@ -1,11 +1,19 @@
 import React from "react";
-import { GradientButton, ButtonBorderGradient, ButtonCommon, icons, GroupButton } from "../StyleComponents";
+import { GradientButton, ButtonBorderGradient, ButtonCommon, icons, GroupButton, Button } from "../StyleComponents";
 import { FaCheck } from "react-icons/fa6";
 import { RiEditFill } from "react-icons/ri";
 export default function ButtonExample() {
   return (
     <div>
-      <div className="font-600 text-[24px] my-2.5">Custom gradients with hover effect</div>
+      <div className="my-2.5 font-[500] text-[18px] text-left">Common button for: link, destructive, outline, secondary, ghost</div>
+      <div className="flex gap-2.5">
+        <Button variant="link">Link to youtube</Button>
+        <Button variant="destructive">Click me!</Button>
+        <Button variant="outline">Hello world</Button>
+        <Button variant="secondary">Try now!</Button>
+        <Button variant="ghost">Check</Button>
+      </div>
+      <div className="my-2.5 font-[500] text-[18px] text-left">Custom gradients with hover effect</div>
       <div className="flex gap-2.5">
         <GradientButton variant="purple">Purple Button</GradientButton>
         <GradientButton variant="orange">Orange Button</GradientButton>
@@ -17,7 +25,7 @@ export default function ButtonExample() {
         <GradientButton variant="tealLime">Purple</GradientButton>
         <GradientButton variant="redYellow">Purple</GradientButton>
       </div>
-      <div className="font-600 text-[24px] my-2.5">Custom button with gradient border</div>
+      <div className="my-2.5 font-[500] text-[18px] text-left">Custom button with gradient border</div>
       <div className="flex gap-2.5">
         <ButtonBorderGradient variant="purpleBlue">Purple</ButtonBorderGradient>
         <ButtonBorderGradient variant="cyanBlue">Purple</ButtonBorderGradient>
@@ -26,7 +34,7 @@ export default function ButtonExample() {
         <ButtonBorderGradient variant="tealLime">Purple</ButtonBorderGradient>
         <ButtonBorderGradient variant="redYellow">Purple</ButtonBorderGradient>
       </div>
-      <div className="font-600 text-[24px] my-2.5">Custom button with hover background</div>
+      <div className="my-2.5 font-[500] text-[18px] text-left">Custom button with hover background</div>
       <div className="flex gap-2.5">
         <ButtonCommon>Hello</ButtonCommon>
         <ButtonCommon variant="continue">Continue</ButtonCommon>
@@ -49,7 +57,7 @@ export default function ButtonExample() {
         </ButtonCommon>
       </div>
 
-      <div className="font-600 text-[24px] my-2.5">Custom button with icons</div>
+      <div className="my-2.5 font-[500] text-[18px] text-left">Custom button with icons</div>
       <div className="flex gap-2.5">
         {/* Using some default icon */}
         <ButtonCommon variant="back" icon={"next"} className="h-8!" iconClass="w-6 h-6">

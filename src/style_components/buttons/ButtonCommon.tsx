@@ -1,5 +1,6 @@
 import React from "react";
 import clsx from "clsx";
+import { twMerge } from "tailwind-merge";
 import { icons } from "../icons/Icons";
 
 interface ButtonCommonProps {
@@ -108,27 +109,29 @@ export default function ButtonCommon({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={clsx(
-        "group rounded-sm font-medium transition-all duration-200 h-fit",
-        "focus:outline-none focus:ring-2 focus:ring-offset-2",
-        "disabled:opacity-50 disabled:cursor-not-allowed",
-        "flex items-center justify-center",
-        sizeClasses[size],
-        variantClasses[variant],
-        fullWidth && "w-full",
-        // Focus ring colors based on variant
-        variant === "continue" || variant === "agree"
-          ? "focus:ring-green-500"
-          : variant === "delete"
-          ? "focus:ring-red-400"
-          : variant === "next" || variant === "info"
-          ? "focus:ring-sky-400"
-          : variant === "submit"
-          ? "focus:ring-blue-500"
-          : variant === "warning"
-          ? "focus:ring-yellow-400"
-          : "focus:ring-gray-400",
-        className
+      className={twMerge(
+        clsx(
+          "group rounded-sm font-medium transition-all duration-200 h-fit",
+          "focus:outline-none focus:ring-2 focus:ring-offset-2",
+          "disabled:opacity-50 disabled:cursor-not-allowed",
+          "flex items-center justify-center",
+          sizeClasses[size],
+          variantClasses[variant],
+          fullWidth && "w-full",
+          // Focus ring colors based on variant
+          variant === "continue" || variant === "agree"
+            ? "focus:ring-green-500"
+            : variant === "delete"
+            ? "focus:ring-red-400"
+            : variant === "next" || variant === "info"
+            ? "focus:ring-sky-400"
+            : variant === "submit"
+            ? "focus:ring-blue-500"
+            : variant === "warning"
+            ? "focus:ring-yellow-400"
+            : "focus:ring-gray-400"
+        ),
+        className // className prop will override conflicting classes
       )}
     >
       {icon && iconPosition === "left" && renderIcon(icon, iconClassName)}

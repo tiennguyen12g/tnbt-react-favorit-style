@@ -17,9 +17,10 @@ interface SelectProps {
   disabled?: boolean;
   placeHolder?: string;
   isUsePlaceHolder?: boolean;
+  isShowIcon?: boolean
 }
 
-export default function Select({ label, options, value, onChange, className, fullWidth, disabled, placeHolder = "Select an option" }: SelectProps) {
+export default function Select({ label, options, value, onChange, className, fullWidth, disabled, placeHolder = "Select an option", isShowIcon = false, isUsePlaceHolder = false }: SelectProps) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<"top" | "bottom">("bottom");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -83,7 +84,7 @@ export default function Select({ label, options, value, onChange, className, ful
           ${open ? "border-orange-500 ring-2 ring-orange-400/50" : ""}
         `}
       >
-        <FcFilledFilter size={20} />
+        {isShowIcon && <FcFilledFilter size={20}/>}
         <span className="truncate">{displayLabel}</span>
         <FaChevronDown className={`ml-2 h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
@@ -99,7 +100,7 @@ export default function Select({ label, options, value, onChange, className, ful
           `}
         >
           <div className="max-h-60 overflow-auto">
-            <div
+            {isUsePlaceHolder && (<div
               onClick={() => handleSelect("")}
               className={`
                     px-2.5 py-1.5 text-gray-900 cursor-pointer transition-colors duration-150
@@ -110,7 +111,7 @@ export default function Select({ label, options, value, onChange, className, ful
             >
               <FaCheck color="transparent" />
               <span className="flex justify-center items-center flex-1">{placeHolder}</span>
-            </div>
+            </div>)}
             {options.map((option) => {
               const isSelected = option.key === value;
               return (

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Select, SelectGray, Dropdown } from "../StyleComponents";
 export default function SelectExample() {
-  const [country, setCountry] = useState<string>("");
+  const [country, setCountry] = useState<string>("vn");
   return (
     <div className="flex gap-3">
-      <Select value={country} onChange={setCountry} className="w-120" options={selectData} />
-      <SelectGray value={country} onChange={setCountry} className="w-120" options={selectData} />
+      <Select value={country} onChange={setCountry} className="w-120" options={selectData}  isUsePlaceHolder={true}/>
+      <SelectGray value={country} onChange={setCountry} className="w-120" options={selectData} isUsePlaceHolder={false}/>
       <Dropdown label="Actions" items={["Edit", "Delete", "Share"]} onSelect={(item) => console.log(item)} />
     </div>
   );

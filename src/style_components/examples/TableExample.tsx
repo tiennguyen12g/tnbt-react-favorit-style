@@ -9,13 +9,14 @@ export default function TableExample() {
   };
   return (
     <div>
-      <div className="mb-2.5 mt-2.5">
+      <div className="my-2.5 font-[400] text-[14px] text-left">
         * Note: Using div to wrap the table to hide the scroll bar's corner display outside of table when apply border radius for table
       </div>
-      <div className="mb-2.5 mt-2.5">The value in the cell can align to left; center or right</div>
-      <h3 className="text-[22px] font-[500] mt-5 mb-3">Table common for apply specific with to each column</h3>
+      <div className="my-2.5 font-[400] text-[14px] text-left">The value in the cell can align to left; center or right</div>
+      
+      <h3 className="my-2.5 font-[500] text-[18px] text-left">Table common for apply specific with to each column</h3>
       <TableCommon data={commonTableData} pageSize={5} initialColumnWidths={{ 0: "150px", 1: "260px", 2: "140px" }} />
-      <h3 className="text-[22px] font-[500] mt-5">Table with resize column's width</h3>
+      <h3 className="my-2.5 font-[500] text-[18px] text-left">Table with resize column's width</h3>
       <div className="overflow-hidden rounded-lg border border-gray-300 z-[11] my-[10px]">
         <TableWithResizeColumn
           data={tableData}
@@ -27,7 +28,7 @@ export default function TableExample() {
           onSelectionChange={(ids) => handleGetSelected(ids)}
         />
       </div>
-      <h3 className="text-[22px] font-[500] mt-5">Table with drag column</h3>
+      <h3 className="my-2.5 font-[500] text-[18px] text-left">Table with drag column</h3>
       <div className="overflow-hidden rounded-lg border border-gray-300 z-[11] my-[10px]">
         <TableWithDragColumn
           data={tableData}
