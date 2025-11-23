@@ -2,9 +2,9 @@ import React, { useState, useRef, useEffect } from "react";
 import { FaSearch, FaTimes } from "react-icons/fa";
 import { useDebounce } from "../../hooks/common_hooks/useDebounce";
 import clsx from "clsx";
-
+import { iconSizeClasses } from "../StyleComponents";
 interface SearchProps {
-  value?: string;
+  value?: string ;
   onChange?: (value: string) => void;
   onSearch?: (value: string) => void;
   placeholder?: string;
@@ -118,7 +118,7 @@ export default function Search({
                      focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1 rounded"
             aria-label="Clear search"
           >
-            <FaTimes className="h-4 w-4" />
+            <FaTimes className={clsx("cursor-pointer", iconSizeClasses[size])} />
           </button>
         )}
       </div>

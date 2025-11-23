@@ -54,6 +54,14 @@ export const UI_KEYS = {
     close: "statusModal.action.close",
   },
 
+  // UploadBox component
+  uploadBox: {
+    title: "uploadBox.title",
+    dragAndDrop: "uploadBox.dragAndDrop",
+    or: "uploadBox.or",
+    browseFiles: "uploadBox.browseFiles",
+  },
+
   // CommonModal component
   commonModal: {
     title: "commonModal.title",
@@ -78,6 +86,10 @@ export const UI_KEYS = {
     next: "button.next",
     hello: "button.hello",
     info: "button.info",
+    download: "button.download",
+    uploadFile: "button.uploadFile",
+    uploadCloud: "button.uploadCloud",
+    add: "button.addNew"
   },
 } as const;
 

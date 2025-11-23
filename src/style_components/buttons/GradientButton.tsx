@@ -108,7 +108,7 @@ export default function GradientButton({
       }}
       className={clsx(
         // Base styles
-        "text-white font-semibold shadow-md transition-all duration-300 active:scale-95 h-fit",
+        "flex gap-2 items-center group text-white font-semibold shadow-md transition-all duration-300 active:scale-95 h-fit cursor-pointer",
         "disabled:opacity-50 disabled:cursor-not-allowed",
         
         // Tailwind gradient variants

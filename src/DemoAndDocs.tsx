@@ -8,17 +8,31 @@ import SelectExample from "./style_components/examples/SelectExample";
 import ButtonExample from "./style_components/examples/ButtonExample";
 import CustomModalExample from "./style_components/examples/CustomModalExample";
 import TutorialBox from "./components/TutorialBox";
-
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism";
+import UploadExample from "./style_components/uploads/UploadExample";
+import ToastExample from "./style_components/examples/ToastExample";
+import AnimationExample from "./style_components/examples/AnimationExample";
+import TestDraft from "./draft/TestDraft";
 export default function DemoAndDocs() {
   return (
     <div>
+      <div>
+        <TestDraft />
+        <AnimationExample />
+      </div>
+      <div>
+        <UploadExample />
+      </div>
       {/* Modal Section */}
       <h3 className="text-[26px] font-[700] text-left">1. Modal</h3>
       <CustomModalExample />
       <TutorialBox
         componentName="ConfirmDelete"
         description="A confirmation modal for delete actions with warning message and translation support."
-        propsInterface={`interface Props {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface Props {
   onExcute?: () => void;
   isModalOpen: boolean;
   setIsModalOpen: Dispatch<SetStateAction<boolean>>;
@@ -26,8 +40,13 @@ export default function DemoAndDocs() {
   contentKey?: string; // Translation key for content
   contentParams?: Record<string, string | number>; // Parameters for interpolation
 }`}
-        exampleCode={`import { ConfirmDelete, UI_KEYS } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { ConfirmDelete, UI_KEYS } from "@tnbt/react-favorit-style";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 function MyComponent() {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,27 +68,39 @@ function MyComponent() {
     </>
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Toast Section */}
       <h3 className="text-[26px] font-[700] text-left mt-8">2. Toast SeraUi</h3>
       <TestSeriUi />
+       <h3 className="text-[26px] font-[700] text-left mt-8">Toast example</h3>
+      <ToastExample />
       <TutorialBox
         componentName="Notification"
         description="Toast notification system for displaying success, error, warning, and info messages."
-        propsInterface={`interface NotificationProps {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface NotificationProps {
   message: string;
   type?: "success" | "error" | "warning" | "info";
   duration?: number;
   position?: NotificationPosition;
 }`}
-        exampleCode={`import { Notification } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { Notification } from "@tnbt/react-favorit-style";
 
 // Show notification
 Notification.success("Operation completed!");
 Notification.error("Something went wrong");
 Notification.warning("Please check your input");
 Notification.info("New update available");`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Button Section */}
@@ -78,7 +109,9 @@ Notification.info("New update available");`}
       <TutorialBox
         componentName="ButtonCommon"
         description="A versatile button component with multiple variants, sizes, and icon support."
-        propsInterface={`interface ButtonCommonProps {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface ButtonCommonProps {
   children: React.ReactNode;
   onClick?: () => void;
   variant?: "default" | "continue" | "agree" | "delete" | "cancel" 
@@ -92,7 +125,11 @@ Notification.info("New update available");`}
   iconPosition?: "left" | "right";
   iconClass?: string;
 }`}
-        exampleCode={`import { ButtonCommon, icons } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { ButtonCommon, icons } from "@tnbt/react-favorit-style";
 
 function MyComponent() {
   return (
@@ -120,6 +157,8 @@ function MyComponent() {
     </>
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Button Blur Section */}
@@ -128,7 +167,9 @@ function MyComponent() {
       <TutorialBox
         componentName="ButtonBlur"
         description="Glassmorphism button with blur effect, perfect for overlays and modern UI designs."
-        propsInterface={`interface ButtonBlurProps {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface ButtonBlurProps {
   children: React.ReactNode;
   onClick?: () => void;
   variant?: "default" | "light" | "dark";
@@ -140,7 +181,11 @@ function MyComponent() {
   icon?: React.ReactNode | React.ComponentType;
   iconPosition?: "left" | "right";
 }`}
-        exampleCode={`import { ButtonBlur } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { ButtonBlur } from "@tnbt/react-favorit-style";
 
 function MyComponent() {
   return (
@@ -155,6 +200,8 @@ function MyComponent() {
     </div>
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Select Section */}
@@ -163,7 +210,9 @@ function MyComponent() {
       <TutorialBox
         componentName="SelectGray"
         description="Styled select dropdown component with customizable options and full-width support."
-        propsInterface={`interface SelectGrayProps {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface SelectGrayProps {
   value: string;
   onChange: (value: string) => void;
   options: Array<{ key: string; label: string }>;
@@ -174,7 +223,12 @@ function MyComponent() {
   size?: "sm" | "md" | "lg";
   isUsePlaceHolder?: boolean;
 }`}
-        exampleCode={`import { SelectGray } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { SelectGray } from "@tnbt/react-favorit-style";
+import { useState } from "react";
 
 function MyComponent() {
   const [selected, setSelected] = useState("");
@@ -195,6 +249,8 @@ function MyComponent() {
     />
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Search Section */}
@@ -203,7 +259,9 @@ function MyComponent() {
       <TutorialBox
         componentName="Search"
         description="Search input component with debounce support and customizable styling."
-        propsInterface={`interface SearchProps {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface SearchProps {
   value?: string;
   onChange?: (value: string) => void;
   onDebounceChange?: (value: string) => void;
@@ -213,7 +271,12 @@ function MyComponent() {
   fullWidth?: boolean;
   disabled?: boolean;
 }`}
-        exampleCode={`import { Search } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { Search } from "@tnbt/react-favorit-style";
+import { useState } from "react";
 
 function MyComponent() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -232,6 +295,8 @@ function MyComponent() {
     />
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Input Section */}
@@ -240,7 +305,9 @@ function MyComponent() {
       <TutorialBox
         componentName="Input"
         description="Feature-rich input component with icons, validation, debounce, and error handling."
-        propsInterface={`interface InputProps {
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface InputProps {
   type?: "text" | "email" | "password" | "number" | "tel" | "url" | "search";
   value?: string;
   onChange?: (value: string) => void;
@@ -259,8 +326,13 @@ function MyComponent() {
   className?: string;
   size?: "sm" | "md" | "lg";
 }`}
-        exampleCode={`import { Input } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { Input } from "@tnbt/react-favorit-style";
 import { MdEmail, MdLock } from "react-icons/md";
+import { useState } from "react";
 
 function MyComponent() {
   const [email, setEmail] = useState("");
@@ -293,6 +365,8 @@ function MyComponent() {
     </>
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
 
       {/* Table Section */}
@@ -301,11 +375,11 @@ function MyComponent() {
       <TutorialBox
         componentName="TableCommon"
         description="Flexible table component with sorting, pagination, and customizable columns."
-        propsInterface={`interface TableCommonProps {
-  data: {
-   headers: TableHeader[];
-   rows: TableRow[];
-  }
+        propsInterface={
+          <SyntaxHighlighter language="typescript" style={dracula}>
+            {`interface TableCommonProps {
+  headers: TableHeader[];
+  rows: TableRow[];
   onRowClick?: (row: TableRow) => void;
   sortable?: boolean;
   pagination?: boolean;
@@ -320,7 +394,11 @@ interface TableHeader {
   align?: "left" | "center" | "right";
   sticky?: boolean;
 }`}
-        exampleCode={`import { TableCommon, type TableHeader, type TableRow } from "@tnbt/react-favorit-style";
+          </SyntaxHighlighter>
+        }
+        exampleCode={
+          <SyntaxHighlighter language="tsx" style={dracula}>
+            {`import { TableCommon, type TableHeader, type TableRow } from "@tnbt/react-favorit-style";
 
 function MyComponent() {
   const headers: TableHeader[] = [
@@ -333,14 +411,11 @@ function MyComponent() {
     { id: "1", name: "John Doe", email: "john@example.com", role: "Admin" },
     { id: "2", name: "Jane Smith", email: "jane@example.com", role: "User" },
   ];
-  const dataTable = {
-   headers;
-   rows;
-  }
   
   return (
     <TableCommon
-      data={dataTable}
+      headers={headers}
+      rows={rows}
       onRowClick={(row) => console.log("Clicked:", row)}
       sortable
       pagination
@@ -348,6 +423,8 @@ function MyComponent() {
     />
   );
 }`}
+          </SyntaxHighlighter>
+        }
       />
     </div>
   );

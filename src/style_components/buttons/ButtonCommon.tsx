@@ -25,6 +25,7 @@ interface ButtonCommonProps {
   icon?: React.ReactNode | React.ComponentType<{ className?: string }> | keyof typeof icons;
   iconPosition?: "left" | "right";
   iconClass?: string;
+  isTextHover?: boolean
 }
 
 const sizeClasses = {
@@ -43,7 +44,7 @@ const variantClasses = {
   back: "bg-gray-300 hover:bg-gray-400 text-gray-900",
   submit: "bg-blue-500 hover:bg-blue-600 text-white",
   warning: "bg-yellow-400 hover:bg-yellow-500 text-gray-900",
-  info: "bg-blue-400 hover:bg-blue-500 text-white",
+  info: "bg-blue-500 hover:bg-blue-600 text-white",
 };
 
 export default function ButtonCommon({
@@ -58,6 +59,7 @@ export default function ButtonCommon({
   icon,
   iconPosition = "left",
   iconClass,
+  isTextHover = true,
 }: ButtonCommonProps) {
   // Icon size based on button size
   const iconSizeClasses = {
@@ -104,6 +106,10 @@ export default function ButtonCommon({
     iconClass
   );
 
+  const textHover = isTextHover ? clsx(
+    `transition-transform duration-200 ease-in-out group-hover:scale-[1.1]`,
+  ) : "";
+
   return (
     <button
       type={type}
@@ -111,7 +117,7 @@ export default function ButtonCommon({
       disabled={disabled}
       className={twMerge(
         clsx(
-          "group rounded-sm font-medium transition-all duration-200 h-fit",
+          "group rounded-sm font-medium transition-all duration-200 h-fit cursor-pointer",
           "focus:outline-none focus:ring-2 focus:ring-offset-2",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           "flex items-center justify-center",
@@ -135,7 +141,7 @@ export default function ButtonCommon({
       )}
     >
       {icon && iconPosition === "left" && renderIcon(icon, iconClassName)}
-      <span className="flex justify-center items-center gap-2.5">{children}</span>
+      <span className={twMerge(clsx("flex justify-center items-center gap-2.5"), textHover)}>{children}</span>
       {icon && iconPosition === "right" && renderIcon(icon, iconClassName)}
     </button>
   );

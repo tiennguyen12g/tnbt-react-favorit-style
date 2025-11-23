@@ -1,10 +1,27 @@
 import React from "react";
-import { GradientButton, ButtonBorderGradient, ButtonCommon, icons, GroupButton, Button } from "../StyleComponents";
+import { GradientButton, ButtonBorderGradient, ButtonCommon, icons, GroupButton, Button, ButtonCloseIcon, ButtonDeleteIcon, ButtonEditIcon } from "../StyleComponents";
+import { DownloadButton, UploadButton, SaveButton, EditButton, DeleteButton, AddButton } from "../StyleComponents";
 import { FaCheck } from "react-icons/fa6";
 import { RiEditFill } from "react-icons/ri";
 export default function ButtonExample() {
+  const handleLog = () => {
+    console.log('hi');
+  }
   return (
     <div>
+        <div className="my-2.5 font-[500] text-[18px] text-left">Faster button</div>
+      <div className="flex gap-2.5">
+        <DownloadButton onClick={handleLog} />
+        <UploadButton onClick={handleLog} />
+        <SaveButton onClick={handleLog} />
+        {/* <EditButton onClick={handleLog} /> */}
+        <EditButton>Change Pass</EditButton>
+        <DeleteButton onClick={handleLog} />
+        <AddButton onClick={handleLog} />
+        <ButtonCloseIcon size={20} onClick={handleLog} />
+        <ButtonEditIcon size={20} onClick={handleLog} />
+        <ButtonDeleteIcon size={20} onClick={handleLog} />
+      </div>
       <div className="my-2.5 font-[500] text-[18px] text-left">Common button for: link, destructive, outline, secondary, ghost</div>
       <div className="flex gap-2.5">
         <Button variant="link">Link to youtube</Button>
@@ -12,10 +29,11 @@ export default function ButtonExample() {
         <Button variant="outline">Hello world</Button>
         <Button variant="secondary">Try now!</Button>
         <Button variant="ghost">Check</Button>
+
       </div>
       <div className="my-2.5 font-[500] text-[18px] text-left">Custom gradients with hover effect</div>
       <div className="flex gap-2.5">
-        <GradientButton variant="purple">Purple Button</GradientButton>
+        <GradientButton variant="purple"> {<icons.download size={16} className="group-hover:scale-[1.2]"/>} Purple Button</GradientButton>
         <GradientButton variant="orange">Orange Button</GradientButton>
         <GradientButton variant="blue">Blue Button</GradientButton>
         <GradientButton variant="purpleBlue">Purple to Blue</GradientButton>

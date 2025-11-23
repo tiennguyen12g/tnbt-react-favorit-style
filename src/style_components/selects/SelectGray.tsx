@@ -2,9 +2,11 @@ import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { FaCheck, FaChevronDown } from "react-icons/fa6";
 import { FcFilledFilter } from "react-icons/fc";
 import clsx from "clsx";
+
 interface Option {
   key: string;
   label: string;
+  icon?: React.ReactNode | string; // Icon can be ReactNode or image src string
 }
 
 interface SelectProps {
@@ -19,6 +21,8 @@ interface SelectProps {
   isUsePlaceHolder?: boolean;
   size?: "sm" | "md" | "lg";
   isShowIcon?: boolean;
+  isShowDropdownIcon?: boolean;
+  buttonClassName?: string;
 }
 const sizeClasses = {
   sm: "px-2.5 py-1.25 text-sm",
@@ -38,6 +42,8 @@ export default function SelectGray({
   size = "sm",
   isShowIcon,
   isUsePlaceHolder,
+isShowDropdownIcon = true,
+buttonClassName = "",
 }: SelectProps) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<"top" | "bottom">("bottom");
@@ -49,7 +55,7 @@ export default function SelectGray({
   // const selectedOption = options[0]
   // const displayLabel = !isUsePlaceHolder ? selectedOption.label : placeHolder;
   const selectedOption = options.find((opt) => opt.key === value);
-  const displayLabel = selectedOption?.label ? selectedOption.label : placeHolder;
+  const displayLabel = selectedOption?.label ? selectedOption.label : (isUsePlaceHolder ? placeHolder : "");
   // Close dropdown when clicking outside
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -103,19 +109,32 @@ export default function SelectGray({
           hover:border-gray-400
           flex items-center justify-between
         `,
-          sizeClasses[size]
+          sizeClasses[size],
+          buttonClassName
         )}
       >
               {isShowIcon && <FcFilledFilter size={20}/>}
-        <span className="truncate">{displayLabel}</span>
-        <FaChevronDown className={`ml-2 h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <span className="truncate flex items-center justify-center gap-2 flex-1">
+          {/* Show icon in button if selected option has icon */}
+          {selectedOption?.icon && (
+            <span className="flex-shrink-0">
+              {typeof selectedOption.icon === "string" ? (
+                <img src={selectedOption.icon} alt="" className="w-4 h-4 object-contain" />
+              ) : (
+                selectedOption.icon
+              )}
+            </span>
+          )}
+          {displayLabel}
+        </span>
+        {isShowDropdownIcon && (<FaChevronDown className={`ml-2 h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />)}
       </button>
 
       {open && (
         <div
           ref={dropdownRef}
           className={`
-            absolute left-0 right-0 z-[200] mt-1 mb-1
+            absolute left-0 right-0 z-[2000] mt-1 mb-1
             bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-300 
             rounded-lg shadow-xl overflow-hidden
             ${position === "top" ? "bottom-full mb-1 mt-0" : "top-full"}
@@ -144,10 +163,20 @@ export default function SelectGray({
                     px-2.5 py-1.5 text-gray-900 cursor-pointer transition-colors duration-150
                     flex items-center
                     ${isSelected ? "bg-gradient-to-r from-gray-100 to-gray-200 font-medium" : ""}
-                    hover:bg-gradient-to-r hover:from-gray-100 hover:to-gray-200
+                    hover:bg-gradient-to-r hover:from-gray-100 hover:to-blue-300
                   `}
                 >
                   {isSelected ? <FaCheck size={22} className="h-4 w-4 text-[#00bb19] flex-shrink-0" /> : <FaCheck color="transparent" />}
+                  {/* Render icon if provided */}
+                  {option.icon && (
+                    <span className="flex-shrink-0 mr-2 ml-2">
+                      {typeof option.icon === "string" ? (
+                        <img src={option.icon} alt="" className="w-5 h-5 object-contain" />
+                      ) : (
+                        option.icon
+                      )}
+                    </span>
+                  )}
                   <span className="flex justify-center items-center flex-1">{option.label}</span>
                 </div>
               );

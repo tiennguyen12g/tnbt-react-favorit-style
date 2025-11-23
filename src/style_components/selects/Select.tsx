@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { FaCheck, FaChevronDown } from "react-icons/fa6";
 import { FcFilledFilter } from "react-icons/fc";
@@ -5,6 +6,7 @@ import { FcFilledFilter } from "react-icons/fc";
 interface Option {
   key: string;
   label: string;
+  icon?: React.ReactNode | string; // Icon can be ReactNode or image src string
 }
 
 interface SelectProps {
@@ -17,10 +19,19 @@ interface SelectProps {
   disabled?: boolean;
   placeHolder?: string;
   isUsePlaceHolder?: boolean;
-  isShowIcon?: boolean
+  isShowIcon?: boolean;
+      isShowDropdownIcon?: boolean;
+    buttonClassName?: string;
 }
 
-export default function Select({ label, options, value, onChange, className, fullWidth, disabled, placeHolder = "Select an option", isShowIcon = false, isUsePlaceHolder = false }: SelectProps) {
+export default function Select({ 
+  label, options, value, onChange, className, fullWidth, disabled, 
+  placeHolder = "Select an option", 
+  isShowIcon = false, 
+  isUsePlaceHolder = false,
+  isShowDropdownIcon = true,
+  buttonClassName = "", 
+}: SelectProps) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<"top" | "bottom">("bottom");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -29,7 +40,7 @@ export default function Select({ label, options, value, onChange, className, ful
 
   // Find selected option label
   const selectedOption = options.find((opt) => opt.key === value);
-  const displayLabel = selectedOption?.label ? selectedOption.label : placeHolder;
+  const displayLabel = selectedOption?.label ? selectedOption.label : (isUsePlaceHolder ? placeHolder : "");
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -74,19 +85,34 @@ export default function Select({ label, options, value, onChange, className, ful
         type="button"
         disabled={disabled}
         onClick={() => !disabled && setOpen(!open)}
-        className={`
+        className={clsx(
+          `
           w-full bg-gradient-to-br from-orange-50 to-orange-100 text-gray-900 px-2.5 py-1.5 rounded-sm 
           border-1 border-orange-300 focus:outline-none focus:border-orange-500 focus:ring-2 
           focus:ring-orange-400/50 transition-all duration-200
           disabled:opacity-50 disabled:cursor-not-allowed 
           hover:border-orange-400
           flex items-center justify-between
-          ${open ? "border-orange-500 ring-2 ring-orange-400/50" : ""}
-        `}
+          ${open ? "border-orange-500 ring-2 ring-orange-400/50" : ""}`,
+          buttonClassName
+        )
+      }
       >
         {isShowIcon && <FcFilledFilter size={20}/>}
-        <span className="truncate">{displayLabel}</span>
-        <FaChevronDown className={`ml-2 h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <span className="truncate flex items-center gap-2">
+          {/* Show icon in button if selected option has icon */}
+          {selectedOption?.icon && (
+            <span className="flex-shrink-0">
+              {typeof selectedOption.icon === "string" ? (
+                <img src={selectedOption.icon} alt="" className="w-4 h-4 object-contain" />
+              ) : (
+                selectedOption.icon
+              )}
+            </span>
+          )}
+          {displayLabel}
+        </span>
+        {isShowDropdownIcon && (<FaChevronDown className={`ml-2 h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />)}
       </button>
 
       {open && (
@@ -126,6 +152,16 @@ export default function Select({ label, options, value, onChange, className, ful
                   `}
                 >
                   {isSelected ? <FaCheck size={22} className="h-4 w-4 text-[#00bb19] flex-shrink-0" /> : <FaCheck color="transparent" />}
+                  {/* Render icon if provided */}
+                  {option.icon && (
+                    <span className="flex-shrink-0 mr-2 ml-2">
+                      {typeof option.icon === "string" ? (
+                        <img src={option.icon} alt="" className="w-5 h-5 object-contain" />
+                      ) : (
+                        option.icon
+                      )}
+                    </span>
+                  )}
                   <span className="flex justify-center items-center flex-1">{option.label}</span>
                 </div>
               );
@@ -136,15 +172,3 @@ export default function Select({ label, options, value, onChange, className, ful
     </div>
   );
 }
-
-// ex:
-//       <Select
-//         label="Select Country"
-//         value={country}
-//         onChange={setCountry}
-//         options={[
-//           { key: "vn", label: "Vietnam" },
-//           { key: "us", label: "USA" },
-//           { key: "jp", label: "Japan" },
-//         ]}
-//       />

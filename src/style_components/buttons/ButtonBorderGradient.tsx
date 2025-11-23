@@ -37,7 +37,7 @@ export default function ButtonBorderGradient({
     <button
       onClick={onClick}
       className={clsx(
-        "relative inline-flex items-center justify-center p-0.5 overflow-hidden",
+        "relative inline-flex items-center justify-center p-0.5 overflow-hidden cursor-pointer",
         "text-sm font-medium text-gray-900 group",
         `bg-gradient-to-br ${variants[variant]}`,
         "hover:text-white dark:text-white",

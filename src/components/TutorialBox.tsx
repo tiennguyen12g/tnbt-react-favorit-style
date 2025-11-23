@@ -6,8 +6,8 @@ import { IoIosArrowUp } from "react-icons/io";
 
 interface TutorialBoxProps {
   componentName: string;
-  propsInterface: string;
-  exampleCode: string;
+  propsInterface:  React.ReactNode;
+  exampleCode:  React.ReactNode;
   description?: string;
 }
 
@@ -18,7 +18,6 @@ export default function TutorialBox({
   description,
 }: TutorialBoxProps) {
   const [isOpen, setIsOpen] = useState(false);
-
   return (
     <div className="mt-4 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
       <button
@@ -50,18 +49,18 @@ export default function TutorialBox({
             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
               Props Interface
             </h4>
-            <pre className="bg-gray-200 dark:bg-gray-800 text-gray-900 p-4 rounded-lg overflow-x-auto text-[14px]">
-              <code>{propsInterface}</code>
-            </pre>
+            <div className="rounded-lg overflow-hidden">
+              {propsInterface}
+            </div>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
               Example Usage
             </h4>
-            <pre className="bg-gray-200 dark:bg-gray-800 text-gray-900 p-4 rounded-lg overflow-x-auto text-[14px]">
-              <code className="">{exampleCode}</code>
-            </pre>
+            <div className="rounded-lg overflow-hidden">
+              {exampleCode}
+            </div>
           </div>
         </div>
       )}

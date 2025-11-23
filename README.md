@@ -3,8 +3,7 @@
 npm install @tnbt/react-favorit-style
 ```
 ## Demo
-Clone and run "npm run dev"
-Access localhost:5173/test to view style.
+Clone and run "npm run dev". Access "localhost:5173/test" or github page https://tiennguyen12g.github.io/Vite-React-TS-Template/test (/auth and /profile) to view style.
 ## Usage
 
 ### 1. Import the CSS (Required)

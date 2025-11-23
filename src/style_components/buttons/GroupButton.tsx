@@ -62,7 +62,7 @@ export default function GroupButton({
             onClick={() => handleClick(option)}
             className={clsx(
               sizeClasses[size],
-              "transition-all duration-200 font-medium",
+              "transition-all duration-200 font-medium cursor-pointer",
               "border-0 outline-none focus:outline-none",
               // Active state - white background
               isActive
